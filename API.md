@@ -4,7 +4,7 @@
 * **/api/**: Displays a list of all available API routes
 * **/api/feature-models/**: Used to display a list of all feature models or add a new feature model
 * **/api/feature-model/\<hash\>/**: Shows details about a specific feature model
-* **/api/feature-model/<hash>/analysis/**: Shows information about the analysis state and results of a specific feature model
+* **/api/feature-model/\<hash\>/analysis/**: Shows information about the analysis state and results of a specific feature model
 
 ## /api/feature-models/
 **Method GET**:  
