@@ -4,6 +4,22 @@ This the backend page for `core`. You like the backend now.
 If you want to create a new app for the `core` component (which is also an app) you need to ...
 ### Env
 
+### Endpoints
+
+#### Authentication
+- auth/login
+- auth/register
+- auth/refresh
+
+#### User
+- user
+
+#### Files
+- files
+
+#### Tags
+- tags
+
 ### Django-Rest framework
 `serizalizers.py`
 ## Admin Panel
