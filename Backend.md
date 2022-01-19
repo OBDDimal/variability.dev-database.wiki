@@ -1,27 +1,34 @@
-This the backend page for `core`. You like the backend now.
+This the backend page for **prototype v0.1**. You may like the backend now.
 
 ## General Structure
-If you want to create a new app for the `core` component (which is also an app) you need to ...
-### Env
+If you want to create a new app for the `core` component (which is also an app), you need to navigate into the *core* folder and create a new app as usual (e.g. `python manage.py startapp newapp`).
+Afer this you need alter `newapp/apps.py` like this:
+```python
+from django.apps import AppConfig
 
-### Endpoints
+class NewAppConfig(AppConfig):
+    name = 'core.newapp'
+    label = 'core_newapp'
+```
+And also the `newapp/__init__.py`
+```python
+default_app_config = 'core.newapp.apps.NewAppConfig'
+```
+Now you can `core.newapp` to `INSTALLED_APPS` in `settings.py` **AFTER** the `core` entry.
+
+### Env
+Some variables e.g. for database connection are loaded from a `.env` file. You can find a example file in `backend/ddueruemweb/.env.example`. Here you need to edit `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` before starting and then rename the file to `.env`. There also is a pre-configured file `.env.testing`.  Note that **before running dockerized** you need to create `backend/ddueruemweb/.env.production`. 
+
+### Django-Rest framework
+For providing API endpotins we use [Django REST framework](https://www.django-rest-framework.org/) and therefore we need `serizalizers.py` (see details [here](https://www.django-rest-framework.org/api-guide/serializers/)). We use django built in views only for the *admin panel*. For every other app, we use [viewsets](https://www.django-rest-framework.org/api-guide/viewsets/).
 
 #### Authentication
 - auth/login
 - auth/register
 - auth/refresh
-
-#### User
-- user
-
-#### Files
 - files
 
-#### Tags
-- tags
 
-### Django-Rest framework
-`serizalizers.py`
 ## Admin Panel
 We chose to have one `admin.py` file which controls all apps of the `core` component
 
@@ -47,11 +54,7 @@ In `backend/core/auth/tokens.py` you can find two classes. `encode_user_to_token
 Handle upload and passing of e.g. tags.
 
 # Transpiler
-Transpiler for : 
- - XML to JSON
- - JSON to G6
- - Old: JSON to Graphology
- - ... 
+To translate a feature model in `XML` format (you can find example feature models in `backend/transpiler/xmlExamples`) to `JSON` you can use `backend/transpiler/xml_parser.py`. If you want to translate to [ant G6](https://g6.antv.vision/en) format (which is used for feature model visulaization) you can use `backend/transpiler/g6_transpiler.py`. 
 
 
 # Third Party Libs
@@ -62,11 +65,10 @@ Handling of JWT access and refresh tokens with REST. You can find more details, 
 
 ## Django-Extension
 Since performing jobs on hourly/daily/weekly/... basis is not build-in in django, we
-use [Django-Extension](https://django-extensions.readthedocs.io/en/latest/#) for job scheduling in python.
+use [Django-Extension](https://django-extensions.readthedocs.io/en/latest/#) for job scheduling in python. It is located in `backend/core/jobs`
 
 **Jobs do not run automatically!** You must either run a job manually specifying the exact time on which the command is to be run, or use [crontab](https://www.linuxwiki.de/crontab)
 
 
 # Tests
-What is tested ?and whats not?
-
+**Django test** are located in `backend/core/tests.py` and **API tests** are currently located in `backend/core/fileupload/tests.py`
