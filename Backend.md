@@ -14,10 +14,10 @@ And also the `newapp/__init__.py`
 ```python
 default_app_config = 'core.newapp.apps.NewAppConfig'
 ```
-Now you can `core.newapp` to `INSTALLED_APPS` in `settings.py` **AFTER** the `core` entry.
+Now you can add `core.newapp` to `INSTALLED_APPS` in `settings.py` **AFTER** the `core` entry.
 
 ### Env
-Some variables e.g. for database connection are loaded from a `.env` file. You can find a example file in `backend/ddueruemweb/.env.example`. Here you need to edit `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` before starting and then rename the file to `.env`. There also is a pre-configured file `.env.testing`.  Note that **before running dockerized** you need to create `backend/ddueruemweb/.env.production`. 
+Some variables e.g. for database connection are loaded from a `.env` file. You can find an example file in `backend/ddueruemweb/.env.example`. Here you need to edit `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and then rename the file to `.env` before starting. There also is a pre-configured file called `.env.testing`.  Note that **before running dockerized** you need to create `backend/ddueruemweb/.env.production`. 
 
 ### Django-Rest framework
 For providing API endpotins we use [Django REST framework](https://www.django-rest-framework.org/) and therefore we need `serizalizers.py` (see details [here](https://www.django-rest-framework.org/api-guide/serializers/)). We use django built in views only for the *admin panel*. For every other app, we use [viewsets](https://www.django-rest-framework.org/api-guide/viewsets/).
@@ -30,7 +30,7 @@ For providing API endpotins we use [Django REST framework](https://www.django-re
 
 
 ## Admin Panel
-We chose to have one `admin.py` file which controls all apps of the `core` component
+We chose to have one `admin.py` file which controls all apps of the `core` component. Note that creating a new `File` in the admin panel *does not trigger* the transpiler to create a transpiled_file! This is only triggerd when uploading the file via the API. 
 
 ## User Model
 In General there are four ways to extend the existing User model. You could use a proxy model, One-to-One Link or extend the `AbstractUser` or `AbstractBaseUser` (more details, see [here](https://docs.djangoproject.com/en/4.0/topics/auth/customizing/#extending-the-existing-user-model)). 
@@ -43,15 +43,15 @@ The `forms.py` in `backend/core/user` is only for overwriting the existings form
 We can't use the existings forms because they all require an user attribute `username` which we don't have.
 
 ### Viewsets.py
-This holds the view `ActivateUserViewSet` which is accessd when a inactive user tries to activate the account by clicking on the link in the received activation email.
+This holds the view `ActivateUserViewSet` which is accessd when an inactive user tries to activate the account by clicking on the link in the received activation email.
 
 
 # Tokens
 We use cryptographically signed values to create unique tokens, for example in the *user activation process*. 
-In `backend/core/auth/tokens.py` you can find two classes. `encode_user_to_token` encodes a given user to an urlsafe String and the other methods reverts this. The two methods use the [Django built in signing API](https://docs.djangoproject.com/en/4.0/topics/signing/) and uses the `SECRET_KEY` from `settings.py`.
+In `backend/core/auth/tokens.py` you can find two classes. `encode_user_to_token` encodes a given user to an urlsafe String and the other method reverts this. The two methods use the [Django built in signing API](https://docs.djangoproject.com/en/4.0/topics/signing/) and uses the `SECRET_KEY` from `settings.py`.
 
 # File Upload
-Handle upload and passing of e.g. tags.
+In `backend/core/fileupload` the models `File` and `Tag` are defined. An important class  is in `backend/core/fileupload/serilaizers.py`. Here you can find `FileSerializer`. This serializer handles the file upload as **multipart/form-data** and also is able to handle the **JSON** part which defines which Tags belong to this file. Note that there always should be at least one accessible (public) Tag when uploading a file via the frontend.
 
 # Transpiler
 To translate a feature model in `XML` format (you can find example feature models in `backend/transpiler/xmlExamples`) to `JSON` you can use `backend/transpiler/xml_parser.py`. If you want to translate to [ant G6](https://g6.antv.vision/en) format (which is used for feature model visulaization) you can use `backend/transpiler/g6_transpiler.py`. 
