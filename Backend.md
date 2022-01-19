@@ -22,15 +22,8 @@ Some variables e.g. for database connection are loaded from a `.env` file. You c
 ### Django-Rest framework
 For providing API endpotins we use [Django REST framework](https://www.django-rest-framework.org/) and therefore we need `serizalizers.py` (see details [here](https://www.django-rest-framework.org/api-guide/serializers/)). We use django built in views only for the *admin panel*. For every other app, we use [viewsets](https://www.django-rest-framework.org/api-guide/viewsets/).
 
-#### Authentication
-- auth/login
-- auth/register
-- auth/refresh
-- files
-
-
 ## Admin Panel
-We chose to have one `admin.py` file which controls all apps of the `core` component. Note that creating a new `File` in the admin panel *does not trigger* the transpiler to create a transpiled_file! This is only triggerd when uploading the file via the API. 
+We chose to have one `admin.py` file which controls all apps of the `core` component. Note that creating a new `File` in the admin panel **does not trigger** the transpiler to create a transpiled_file! This is only triggerd when uploading the file via the API. 
 
 ## User Model
 In General there are four ways to extend the existing User model. You could use a proxy model, One-to-One Link or extend the `AbstractUser` or `AbstractBaseUser` (more details, see [here](https://docs.djangoproject.com/en/4.0/topics/auth/customizing/#extending-the-existing-user-model)). 
@@ -61,7 +54,7 @@ To translate a feature model in `XML` format (you can find example feature model
 Other third party libs used:
 
 ## Simple JWT
-Handling of JWT access and refresh tokens with REST. You can find more details, here: [Django-Rest-Framework-SimpleJWT.](https://django-rest-framework-simplejwt.readthedocs.io/en/latest/index.html)
+Handling of authorization with JWT access and refresh tokens with REST. You can find more details, here: [Django-Rest-Framework-SimpleJWT.](https://django-rest-framework-simplejwt.readthedocs.io/en/latest/index.html)
 
 ## Django-Extension
 Since performing jobs on hourly/daily/weekly/... basis is not build-in in django, we
