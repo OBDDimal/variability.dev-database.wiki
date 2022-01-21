@@ -41,7 +41,7 @@ This holds the view `ActivateUserViewSet` which is accessd when an inactive user
 
 # Tokens
 We use cryptographically signed values to create unique tokens, for example in the *user activation process*. 
-In `backend/core/auth/tokens.py` you can find two classes. `encode_user_to_token` encodes a given user to an urlsafe String and the other method reverts this. The two methods use the [Django built in signing API](https://docs.djangoproject.com/en/4.0/topics/signing/) and uses the `SECRET_KEY` from `settings.py`.
+In `backend/core/auth/tokens.py` you can find two methods. `encode_user_to_token` encodes a given user to an urlsafe String and the other method reverts this. The two methods use the [Django built in signing API](https://docs.djangoproject.com/en/4.0/topics/signing/) and uses the `SECRET_KEY` from `settings.py`.
 
 # File Upload
 In `backend/core/fileupload` the models `File` and `Tag` are defined. An important class  is in `backend/core/fileupload/serilaizers.py`. Here you can find `FileSerializer`. This serializer handles the file upload as **multipart/form-data** and also is able to handle the **JSON** part which defines which Tags belong to this file. Note that there always should be at least one accessible (public) Tag when uploading a file via the frontend.
