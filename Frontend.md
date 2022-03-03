@@ -20,3 +20,7 @@ Other third party libs used:
 # Tests
 What is tested ?and whats not?
 
+# ESLint
+Execute ESLint to autoformat like this:
+`yarn eslint src/. --ext .jsx,.js,.tsx,ts --fix`
+
