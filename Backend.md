@@ -1,4 +1,4 @@
-This the backend page for **prototype v0.1**. You may like the backend now.
+This the backend page for **prototype v0.2 - WIP**. You may like the backend now.
 
 ## General Structure
 If you want to create a new app for the `core` component (which is also an app), you need to navigate into the *core* folder and create a new app as usual (e.g. `python manage.py startapp newapp`).
@@ -14,7 +14,7 @@ And also the `newapp/__init__.py`
 ```python
 default_app_config = 'core.newapp.apps.NewAppConfig'
 ```
-Now you can add `core.newapp` to `INSTALLED_APPS` in `settings.py` **AFTER** the `core` entry.
+Now you can add `core.newapp` to `INSTALLED_APPS` in `settings.py` **AFTER** the `core` entry. Please avoid using `print` for printing information. Use [logging](https://docs.djangoproject.com/en/4.0/topics/logging/) instead.
 
 ### Env
 Some variables e.g. for database connection are loaded from a `.env` file. You can find an example file in `backend/ddueruemweb/.env.example`. Here you need to edit `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and then rename the file to `.env` before starting. There also is a pre-configured file called `.env.testing`.  Note that **before running dockerized** you need to create `backend/ddueruemweb/.env.production`. 
