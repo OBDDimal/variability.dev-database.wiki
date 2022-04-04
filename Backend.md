@@ -60,6 +60,8 @@ Currently the file analysis can only be done on files ending with `.dimacs`. You
 |✓     |✗              |✗         |**Not Started**|
 |Not owner| _          |_         |**No Permissions**|  
 
+At the moment we check if an analysis is done by checking if there exists a running container and if not this must means that the analysis is done. This is error prune since this does not consider queuing of containers. For this to work, we always assume that the container is always started and not queued (by some work balancer). Another approach is currently WORK IN PROGESS in `backend/analysis/tryM.py`. The approach here is to monitor the workspace and check if the needed files (.order and .bdd) are present and do not increase over a certain time. This would make queuing of containers easier.
+
 Here you can find a sequcene diagramm with roughly shows how the Analysis Process works:
 ```mermaid
 sequenceDiagram
