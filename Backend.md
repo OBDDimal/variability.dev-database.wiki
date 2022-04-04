@@ -2,7 +2,7 @@ This the backend page for **prototype v0.2**. You may like the backend now.
 
 ## General Structure
 If you want to create a new app for the `core` component (which is also an app), you need to navigate into the *core* folder and create a new app as usual (e.g. `python manage.py startapp newapp`).
-Afer this you need alter `newapp/apps.py` like this:
+Afer this you need to alter `newapp/apps.py` like this:
 ```python
 from django.apps import AppConfig
 
