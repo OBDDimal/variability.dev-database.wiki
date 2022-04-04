@@ -81,6 +81,14 @@ sequenceDiagram
 ```
 Unfortunatly mermaid is not supported for GitHub Wiki, so you need to copy to code from above and enter it [here](https://mermaid-js.github.io/mermaid-live-editor/) to observe the diagram.
 
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
+
 # Transpiler
 To translate a feature model in `XML` format (you can find example feature models in `backend/transpiler/xmlExamples`) to `JSON` you can use `backend/transpiler/xml_parser.py`. If you want to translate to [ant G6](https://g6.antv.vision/en) format (which is used for feature model visulaization) you can use `backend/transpiler/g6_transpiler.py`. 
 
