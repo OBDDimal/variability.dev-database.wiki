@@ -17,7 +17,7 @@ default_app_config = 'core.newapp.apps.NewAppConfig'
 Now you can add `core.newapp` to `INSTALLED_APPS` in `settings.py` **AFTER** the `core` entry. Please avoid using `print` for printing information. Use [logging](https://docs.djangoproject.com/en/4.0/topics/logging/) instead.
 
 ### Env
-Some variables e.g. for database connection are loaded from a `.env` file. You can find an example file in `backend/ddueruemweb/.env.example`. Here you need to edit `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and then rename the file to `.env` before starting. There also is a pre-configured file called `.env.testing`.  Note that **before running dockerized** you need to create `backend/ddueruemweb/.env.production`. 
+Some variables e.g. for database connection are loaded from a `.env` file. You can find an example file in `backend/ddueruemweb/.env.example`. Here you need to edit `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, ... and then rename the file to `.env` before starting. There also is a pre-configured file called `.env.testing`.  Note that **before running dockerized** you need to create `backend/ddueruemweb/.env.production`. 
 
 ### Django-Rest framework
 For providing API endpotins we use [Django REST framework](https://www.django-rest-framework.org/) and therefore we need `serizalizers.py` (see details [here](https://www.django-rest-framework.org/api-guide/serializers/)). We use django built in views only for the *admin panel*. For every other app, we use [viewsets](https://www.django-rest-framework.org/api-guide/viewsets/).
