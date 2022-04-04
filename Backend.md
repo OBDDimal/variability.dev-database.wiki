@@ -1,4 +1,4 @@
-This the backend page for **prototype v0.2 - WIP**. You may like the backend now.
+This the backend page for **prototype v0.2**. You may like the backend now.
 
 ## General Structure
 If you want to create a new app for the `core` component (which is also an app), you need to navigate into the *core* folder and create a new app as usual (e.g. `python manage.py startapp newapp`).
@@ -46,9 +46,43 @@ In `backend/core/auth/tokens.py` you can find two methods. `encode_user_to_token
 # File Upload
 In `backend/core/fileupload` the models `File` and `Tag` are defined. An important class  is in `backend/core/fileupload/serilaizers.py`. Here you can find `FileSerializer`. This serializer handles the file upload as **multipart/form-data** and also is able to handle the **JSON** part which defines which Tags belong to this file. Note that there always should be at least one accessible (public) Tag when uploading a file via the frontend.
 
+
+## File Mirroring
+It is possible to automatically mirror a uploaded file to GitHub. For this you need a GitHub account which is only used for uploading files and creating branches on GitHub. With this account, create a new repository for file storing and create an [access token](https://github.com/settings/tokens). Copy the access token into the `.env` file (GITHUB_TOKEN=). Every other mirror configuration (like configuration of used repo) can be done in `backend/fileupload/githubmirror/github_manager.py`.
+
+## File Anaylsis
+Currently the file analysis can only be done on files ending with `.dimacs`. You can find the implementation for it in `backend/core/analysis`. The start method usually is `perform_create(...)` in `backend/core/analysis/viewsets.py`. Here the absoult working directory path is defined and the DockerProcess indicating that there (soon) is a (running) analysis for this file will be created. After this `start_analysis(...)` is called asynchronously. This method checks if the workspace and relevant files (*Dockerfile*, *entrypoint.sh*) are existing, if wanted (re-)creates needed images, starts the container and then start the monitoring Process. The following table should indicate how we detect if the state of the current analysis. Note that _ means dont care
+| File | DockerProcess | Analysis | Output |
+| ---  | ---           | ---      | ---    |
+|✓     |✓              |✓         |**Analyzed**|
+|✓     |working        |✗         |**Working** |
+|✓     |Not working    |✗         |**Queued** |
+|✓     |✗              |✗         |**Not Started**|
+|Not owner| _          |_         |**No Permissions**|  
+
+Here you can find a sequcene diagramm with roughly shows how the Analysis Process works:
+```mermaid
+sequenceDiagram
+    participant Backend
+    participant Database
+    participant Docker_Manager
+    Backend->>Database: File uploaded
+    Backend->>Database: Create DockerProcess
+    Docker_Manager->>Database: ?
+    Database->>Docker_Manager: New file
+    Docker_Manager-->>ProcessMonitor:start
+    ProcessMonitor-->>Database: DockerProcess is working
+    loop Monitoring
+        ProcessMonitor->>ProcessMonitor: Analysis done?
+    end 
+    Note right of ProcessMonitor: Each second check <br/>running containers
+    ProcessMonitor->>Docker_Manager: Analyzed
+    ProcessMonitor->>Database: Create new Analysis 
+```
+Unfortunatly mermaid is not supported for GitHub Wiki, so you need to copy to code from above and enter it [here](https://mermaid-js.github.io/mermaid-live-editor/) to observe the diagram.
+
 # Transpiler
 To translate a feature model in `XML` format (you can find example feature models in `backend/transpiler/xmlExamples`) to `JSON` you can use `backend/transpiler/xml_parser.py`. If you want to translate to [ant G6](https://g6.antv.vision/en) format (which is used for feature model visulaization) you can use `backend/transpiler/g6_transpiler.py`. 
-
 
 # Third Party Libs
 Other third party libs used:
