@@ -20,7 +20,7 @@ The data privacy is purely written and contained in the frontend inside the `Dsg
 
 # Third Party Libs
 - `sweetalert2` and `sweetalert2-react-content`: used for fancy dialogs
-- `react-select-event`: used for fancy autocompletes that can also create entries on the fly
+- `react-select` and `react-select-event`: used for fancy autocompletes that can also create entries on the fly
 - `react-tabulator`: used for fancy tables
 - `jest-sonar-reporter`: used for generation of the coverage report (which is used by sonarqube)
 
