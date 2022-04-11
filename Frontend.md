@@ -13,12 +13,19 @@ _TODO_
 - /files/:id the page of a file with this specific id
 - /tags the overview page of the tags
 - /tags/create the create page for a new tag
+- /dsgvo show the Datenschutzgrundverordung
+
+# DSGVO
+The data privacy is purely written and contained in the frontend inside the `Dsgvo.tsx`.
 
 # Third Party Libs
-Other third party libs used:
+- Sweetalert2: used for fancy dialogs
+- react-select-event: used for fancy autocompletes that can also create entries on the fly
+- react-tabulator: used for fancy tables
+- jest-sonar-reporter: used for generation of the coverage report (which is used by sonarqube)
 
 # Tests
-What is tested ?and whats not?
+Currently only the `FileCreate.tsx` is tested properly. We do not continue writing other tests since it is very likely we don't continue with using `React`.
 
 # ESLint
 Execute ESLint to autoformat like this:
