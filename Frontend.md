@@ -4,16 +4,28 @@ This the frontend page.
 _TODO_
 
 ## Routes
-- / the Home Component
-- /login A login form
-- /register a form to register. Will send an email after registering.
-- /files/create the file upload form
-- /files An overview of all visible files
-- /profile The users profile page
-- /files/:id the page of a file with this specific id
-- /tags the overview page of the tags
-- /tags/create the create page for a new tag
-- /dsgvo show the Datenschutzgrundverordung
+#### content
+- `/` The Home Component, contains some text and a list of all public files.
+
+- `/files` An overview of all visible files.
+  - `/files/create` The file upload form.
+  - `/files/uploaded/unconfirmed/confirm/:confirmationCode` The link in the file upload confirmation mail wich completes this file upload.
+  - `/files/uploaded/unconfirmed/:id` The deletion page for this file.
+  - `/files/:id` Shows the file with this id.
+  - `/files/edit/:id` Shows the edit page for this file.
+
+- `/tags` The overview page of the tags.
+  - `/tags/create` The create page for a new tag.
+
+- `/families` The overview page of the families.
+  - `/families/create` The create page for a new family.
+
+#### user management
+- `/login` A login form.
+- `/register` A form to register. Will send an email after registering.
+  - `register/:confirmationCode` The link in the register email which completes registration.
+- `/profile` The users profile page.
+- `/dsgvo` Shows the Datenschutzgrundverordung.
 
 # DSGVO
 The data privacy is purely written and contained in the frontend inside the `Dsgvo.tsx`.
