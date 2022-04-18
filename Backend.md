@@ -99,7 +99,7 @@ use [Django-Extension](https://django-extensions.readthedocs.io/en/latest/#) for
 **Jobs do not run automatically!** You must either run a job manually specifying the exact time on which the command is to be run, or use [crontab](https://www.linuxwiki.de/crontab)
 
 # Migrations
-Currently all migrations have been auto generated with the `makemigrate` command. The only handwritten migration file is for initializing the default `License` entry. It is called `0003_add_default_license.py`.
+Currently all migrations have been auto generated with the `makemigrate` command. The advantage of having these migration files in Github is, being able to generate the default license database entry as soon as the default migrations are done. This is achieved by the file `0003_add_default_license.py`. Unfortunatly we need to push ALL migration files (also for user and analysis) because they all depend on each other. Consider deleting the migration files if you **change models** but you should assure that the license file is still created afterwards.
 
 # Tests
 **Django test** are located in `backend/core/tests.py` and **API tests** are currently located in `backend/core/fileupload/tests.py`
