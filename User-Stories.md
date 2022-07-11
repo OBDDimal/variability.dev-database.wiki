@@ -136,6 +136,18 @@ I want to be able to search a feature in a search text box inside the navigation
 
 
 ## Fit the feature model to screen width
+**I want** to auto-fit a model to the screensize **so that** I can see the whole model on my screen.
+
+--TODO--
+
+### Acceptance Criteria
+
+1. I want to have some sample algorithms (e.g. count children, ...)
+1. Coloring should be done on a dynamic scale between two colors (e.g. blue for min children, red for max children, the rest is in between).
+1. I want to select the coloring option in the top navigation bar.
+1. I want to also be able to upload a `csv` file with feature node ids and an integer value to let a coloring algorithm do its work.
+
+
 ## Collapse everything with more than n children
 ## Collapse everything deeper than n levels
 ## Adjust the height between different levels
