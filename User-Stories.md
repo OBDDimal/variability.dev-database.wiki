@@ -1,4 +1,4 @@
-# CRUD and website
+# Website
 ## Create and update files
 ## Create, update and delete tags
 ## Create, update and delete families
@@ -97,6 +97,18 @@ I want to be able to add them in a dialog after choosing `Add child` or `Add sib
 
 
 ## Drag 'n' drop a node
+**I want** to drag 'n' drop a feature node **so that** I can change the hierarchical structure of the feature model.
+
+I want to drag 'n' drop a feature node. When dragging a feature node `A` upon another feature node `B` there should be some way to intuitively make `A` the sibling or child of `B`, without opening another menu. The older connection of `A` should be replaced with a new connection to `B` or the parent of `B`. When hovering over collapsed feature nodes with another, the feature node should uncollapse.
+
+### Acceptance Criteria
+
+1. I want to drag 'n' drop feature nodes.
+1. I want to change their connection to another parent by doing so.
+1. This feature should not involve another menu to keep it simple.
+1. When hovering over another collapsed feature with a feature being dragged, the other feature should uncollapse to show its children.
+
+
 ## Color the nodes
 ## Search for a node
 ## Fit the feature model to screen width
