@@ -110,7 +110,31 @@ I want to drag 'n' drop a feature node. When dragging a feature node `A` upon an
 
 
 ## Color the nodes
+**I want** color code the feature model tree **so that** I can visualize certain aspects of the feature model.
+
+I want to color code the feature model tree with some coloring algorithms. The coloring function should accept an algorithm with instructions how to color certain nodes, so it is easily extendible. The coloring options should sit in the navigation bar.
+
+### Acceptance Criteria
+
+1. I want to have some sample algorithms (e.g. count children, ...)
+1. Coloring should be done on a dynamic scale between two colors (e.g. blue for min children, red for max children, the rest is in between).
+1. I want to select the coloring option in the top navigation bar.
+1. I want to also be able to upload a `csv` file with feature node ids and an integer value to let a coloring algorithm do its work.
+
+
 ## Search for a node
+**I want** search a feature node in a feature model tree **so that** I can find a feature in a big tree easily.
+
+I want to be able to search a feature in a search text box inside the navigation bar. Upon typing it should highlight the best match while also uncollapsing everything between the found node and the route node as well as highlighting the edges in between.
+
+### Acceptance Criteria
+
+1. I want to have some sample algorithms (e.g. count children, ...)
+1. Coloring should be done on a dynamic scale between two colors (e.g. blue for min children, red for max children, the rest is in between).
+1. I want to select the coloring option in the top navigation bar.
+1. I want to also be able to upload a `csv` file with feature node ids and an integer value to let a coloring algorithm do its work.
+
+
 ## Fit the feature model to screen width
 ## Collapse everything with more than n children
 ## Collapse everything deeper than n levels
