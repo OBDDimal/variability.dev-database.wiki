@@ -5,20 +5,19 @@ _TODO_
 
 ## Routes
 #### content
-- `/` The Home Component, contains some text and a list of all public files.
+- `/` The Home Component, contains some text and a list of all public files. The content of this page is still subject to change.
 
 - `/files` An overview of all visible files.
-  - `/files/create` The file upload form.
-  - `/files/uploaded/unconfirmed/confirm/:confirmationCode` The link in the file upload confirmation mail wich completes this file upload.
-  - `/files/uploaded/unconfirmed/:id` The deletion page for this file.
-  - `/files/:id` Shows the file with this id.
-  - `/files/edit/:id` Shows the edit page for this file.
+  - ~~`/files/create` The file upload form.~~
+  - ~~`/files/uploaded/unconfirmed/confirm/:confirmationCode` The link in the file upload confirmation mail wich completes this file upload.~~
+  - ~~`/files/uploaded/unconfirmed/:id` The deletion page for this file.~~
+  - ~~`/files/:id` Shows the file with this id.~~
+  - ~~`/files/edit/:id` Shows the edit page for this file.~~
+  - TBD for new frontend
 
-- `/tags` The overview page of the tags.
-  - `/tags/create` The create page for a new tag.
+- `/tags` The overview page of the tags including a dialog for creating a new tag.
 
-- `/families` The overview page of the families.
-  - `/families/create` The create page for a new family.
+- `/families` The overview page of the families including a dialog for creating a new family.
 
 #### user management
 - `/login` A login form.
@@ -28,18 +27,18 @@ _TODO_
 - `/dsgvo` Shows the Datenschutzgrundverordung.
 
 # DSGVO
-The data privacy is purely written and contained in the frontend inside the `Dsgvo.tsx`.
+The data privacy is purely written and contained in the frontend inside the `DSGVO.vue`.
 
 # Third Party Libs
-- `sweetalert2` and `sweetalert2-react-content`: used for fancy dialogs
-- `react-select` and `react-select-event`: used for fancy autocompletes that can also create entries on the fly
-- `react-tabulator`: used for fancy tables
-- `jest-sonar-reporter`: used for generation of the coverage report (which is used by sonarqube)
+- `axios`: used for making REST-requests to the backend.
+- `d3` and `js-levenshtein`: used to display feature model trees.
+- `vuetify`: UI-component library embracing the Material UI design tokens.
+- `vue-router` and `vuex`: libraries for routing and saving component-wide states.
+- ~~`jest-sonar-reporter`: used for generation of the coverage report (which is used by sonarqube)~~
 
 # Tests
-Currently only the `FileCreate.tsx` is tested properly. We do not continue writing other tests since it is very likely we don't continue with using `React`.
+TBD
 
 # ESLint
-Execute ESLint to autoformat like this:
-`yarn eslint src/. --ext .jsx,.js,.tsx,ts --fix`
+TBD
 
