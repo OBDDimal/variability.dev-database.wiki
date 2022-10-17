@@ -40,5 +40,8 @@ pip install -r requirements.txt
 
 ### Running Django migrations
 ```
-
+python manage.py makemigrations -> causes error
 ```
+I get an error ( File "/usr/local/lib/python3.10/dist-packages/docker/transport/unixconn.py", line 30, in connect
+    sock.connect(self.unix_socket)
+FileNotFoundError: [Errno 2] No such file or directory), probably caused by this: https://github.com/docker/docker-py/issues/2102
