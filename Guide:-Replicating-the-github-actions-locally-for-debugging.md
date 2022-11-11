@@ -11,11 +11,11 @@ However it is also possible to simpy set up a local ubuntu container with the sa
 # Setting up a local ubuntu container
 Execute these lines one by one.
 ```
-docker run -it --name github_simulation -v $HOME/PycharmProjects/ddueruem-web:/ddueruem-web -d ubuntu:latest /bin/bash
+docker run --rm -it --name github_simulation -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/PycharmProjects/ddueruem-web:/ddueruem-web -d ubuntu:latest /bin/bash
 docker exec -u root -t -i github_simulation /bin/bash
 ```
 
-This should create a container with name `github_simulation` and also mount the directory `../ddueruem-web` into the directory `./ddueruem-web`. You will then enter the container as `root` user.
+This should create a container with name `github_simulation` and also mount the directory `../ddueruem-web` into the directory `./ddueruem-web`. It will also mount your real docker environment into the container (allows to use docker inside of the container). You will then enter the container as `root` user.
 
 # installing all the stuff in the container
 Execute these lines one by one.
@@ -40,8 +40,5 @@ pip install -r requirements.txt
 
 ### Running Django migrations
 ```
-python manage.py makemigrations -> causes error
+python manage.py makemigrations
 ```
-I get an error ( File "/usr/local/lib/python3.10/dist-packages/docker/transport/unixconn.py", line 30, in connect
-    sock.connect(self.unix_socket)
-FileNotFoundError: [Errno 2] No such file or directory), probably caused by this: https://github.com/docker/docker-py/issues/2102
