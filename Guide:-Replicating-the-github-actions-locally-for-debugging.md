@@ -40,5 +40,7 @@ pip install -r requirements.txt
 
 ### Running Django migrations
 ```
-python manage.py makemigrations
+python3.10 manage.py makemigrations
+python3.10 manage.py migrate --run-syncdb
+python3.10 manage.py runserver
 ```
