@@ -42,8 +42,15 @@ pip install -r requirements.txt
 ```
 python3.10 manage.py makemigrations
 python3.10 manage.py migrate --run-syncdb
-python3.10 manage.py runserver TODO: do this in extra thread so i can still type in container
+python3.10 manage.py runserver // do this in extra shell (open new shell with `docker exec -u root -t -i github_simulation /bin/bash`) so you can still type in your original shell
 ```
 
 # Setting up the frontend
-TODO
+Execute these lines one by one.
+```
+sudo apt install npm
+npm install -g serve 
+npm run serve // do this in extra shell
+apt-get install libgtk2.0-0 libgtk-3-0 libgbm-dev libnotify-dev libgconf-2-4 libnss3 libxss1 libasound2 libxtst6 xauth xvfb
+npm run cypress:open // -> leads to an error on windows... possible solution: https://shouv.medium.com/how-to-run-cypress-on-wsl2-989b83795fb6
+```
