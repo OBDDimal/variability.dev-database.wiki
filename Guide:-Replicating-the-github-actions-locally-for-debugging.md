@@ -54,7 +54,7 @@ npm install -g serve
 npm run serve // do this in extra shell
 ```
 
-## Special Cypress preparation if you are on Windows WSL
+## Special Cypress preparation if you are on Windows WSL and want to use Cypress GUI
 
 ### Windows 11 Build 22000 or later
 Follow this guide: https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps
@@ -81,9 +81,12 @@ Edit the `.bashrc` file via `nano ~/.bashrc`
 
 Also do the other steps of the guide.
 
-## Preparing and running Cypress
-Execute these lines one by one.
+## Running Cypress
+To run cypress without GUI execute
 ```
-apt-get install libgtk2.0-0 libgtk-3-0 libgbm-dev libnotify-dev libgconf-2-4 libnss3 libxss1 libasound2 libxtst6 xauth xvfb
-npm run cypress:open // -> leads to an error on windows... possible solution: https://shouv.medium.com/how-to-run-cypress-on-wsl2-989b83795fb6
+npm run env -- cypress run
+```
+To run it with GUI execute (NEED TO FOLLOW GUIDE ABOVE!):
+```
+npm run cypress:open // -> leads to an error on my machine: https://github.com/intel/libva/issues/278
 ```
