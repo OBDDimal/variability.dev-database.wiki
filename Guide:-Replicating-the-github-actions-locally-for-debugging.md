@@ -33,7 +33,7 @@ Execute these lines one by one.
 
 ### File copying and requirements installation
 ```
-mv '../backend/ddueruemweb/.env.testing' '../backend/ddueruemweb/.env'
+cp '../backend/ddueruemweb/.env.testing' '../backend/ddueruemweb/.env'
 cd ../backend
 pip install -r requirements.txt
 ```
