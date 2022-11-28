@@ -8,7 +8,7 @@ Some tools have been developed to solve this issue. Example solutions are:
 
 However it is also possible to simpy set up a local ubuntu container with the same configurations as the remote Github container and debug the issue that way. This guide will cover this solution.
 
-# Setting up a local ubuntu container
+# Setting up a local cypress docker container
 Execute these lines one by one.
 ```
 docker run --rm -it --name github_simulation -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/PycharmProjects/ddueruem-web:/ddueruem-web -d cypress/browsers:chrome69 /bin/bash
@@ -20,7 +20,6 @@ This should create a container with name `github_simulation` and also mount the 
 # installing all the stuff in the container
 Execute these lines one by one.
 ```
-cd ddueruem-web/frontend
 apt update && apt upgrade
 apt install sudo
 sudo apt-get update
@@ -32,8 +31,8 @@ Execute these lines one by one.
 
 ### File copying and requirements installation
 ```
-cp '../backend/ddueruemweb/.env.testing' '../backend/ddueruemweb/.env'
-cd ../backend
+cp 'ddueruem-web/backend/ddueruemweb/.env.testing' 'ddueruem-web/backend/ddueruemweb/.env'
+cd ddueruem-web/backend
 pip install -r requirements.txt
 ```
 
@@ -50,6 +49,7 @@ python3.9 manage.py runserver // do this in extra shell (open new shell with `do
 Execute these lines one by one.
 ```
 sudo apt install npm
+cd ../frontend
 npm install -g serve 
 npm run serve // do this in extra shell
 ```
