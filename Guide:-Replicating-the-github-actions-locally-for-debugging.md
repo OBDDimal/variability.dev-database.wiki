@@ -11,7 +11,7 @@ However it is also possible to simpy set up a local ubuntu container with the sa
 # Setting up a local ubuntu container
 Execute these lines one by one.
 ```
-docker run --rm -it --name github_simulation -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/PycharmProjects/ddueruem-web:/ddueruem-web -d ubuntu:latest /bin/bash
+docker run --rm -it --name github_simulation -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/PycharmProjects/ddueruem-web:/ddueruem-web -d cypress/browsers:chrome69 /bin/bash
 docker exec -u root -t -i github_simulation /bin/bash
 ```
 
@@ -24,7 +24,6 @@ cd ddueruem-web/frontend
 apt update && apt upgrade
 apt install sudo
 sudo apt-get update
-sudo apt-get install python3.10
 sudo apt install python3-pip
 ```
 
@@ -40,9 +39,9 @@ pip install -r requirements.txt
 
 ### Running Django migrations
 ```
-python3.10 manage.py makemigrations
-python3.10 manage.py migrate --run-syncdb
-python3.10 manage.py runserver // do this in extra shell (open new shell with `docker exec -u root -t -i github_simulation /bin/bash`) so you can still type in your original shell
+python3.9 manage.py makemigrations
+python3.9 manage.py migrate --run-syncdb
+python3.9 manage.py runserver // do this in extra shell (open new shell with `docker exec -u root -t -i github_simulation /bin/bash`) so you can still type in your original shell
 ```
 
 # Setting up the frontend
