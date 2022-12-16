@@ -39,49 +39,13 @@ We can't use the existings forms because they all require an user attribute `use
 This holds the view `ActivateUserViewSet` which is accessd when an inactive user tries to activate the account by clicking on the link in the received activation email.
 
 
-# Tokens
-We use cryptographically signed values to create unique tokens, for example in the *user activation process*. 
-In `backend/core/auth/tokens.py` you can find two methods. `encode_user_to_token` encodes a given user to an urlsafe String and the other method reverts this. The two methods use the [Django built in signing API](https://docs.djangoproject.com/en/4.0/topics/signing/) and uses the `SECRET_KEY` from `settings.py`.
-
 # File Upload
-In `backend/core/fileupload` the models `File` and `Tag` are defined. An important class  is in `backend/core/fileupload/serilaizers.py`. Here you can find `FileSerializer`. This serializer handles the file upload as **multipart/form-data** and also is able to handle the **JSON** part which defines which Tags belong to this file. Note that there always should be at least one accessible (public) Tag when uploading a file via the frontend.
+In `backend/core/fileupload` the models `File` and `Tag` are defined. An important class  is in `backend/core/fileupload/serializers.py`. Here you can find `FileSerializer`. This serializer handles the file upload as **multipart/form-data** and also is able to handle the **JSON** part which defines which Tags belong to this file. Note that there always should be at least one accessible (public) Tag when uploading a file via the frontend.
 
 
 ## File Mirroring
 It is possible to automatically mirror a uploaded file to GitHub. For this you need a GitHub account which is only used for uploading files and creating branches on GitHub. With this account, create a new repository for file storing and create an [access token](https://github.com/settings/tokens). Copy the access token into the `.env` file (GITHUB_TOKEN=). Every other mirror configuration (like configuration of used repo) can be done in `backend/fileupload/githubmirror/github_manager.py`.
 
-## File Analysis
-Currently the file analysis can only be done on files ending with `.dimacs`. You can find the implementation for it in `backend/core/analysis`. The start method usually is `perform_create(...)` in `backend/core/analysis/viewsets.py`. Here the absoult working directory path is defined and the DockerProcess (for indicating that there (soon) is a (running) analysis for this file) will be created. After this `start_analysis(...)` is called asynchronously. This method checks if the workspace and relevant files (*Dockerfile*, *entrypoint.sh*) are existing, if wanted (re-)creates needed images, starts the container and then start the monitoring Process. The following table should indicate how we detect the state of the current analysis. Note that _ means dont care
-| File | DockerProcess | Analysis | Output |
-| ---  | ---           | ---      | ---    |
-|✓     |✓              |✓         |**Analyzed**|
-|✓     |working        |✗         |**Working** |
-|✓     |Not working    |✗         |**Queued** |
-|✓     |✗              |✗         |**Not Started**|
-|Not owner| _          |_         |**No Permissions**|  
-
-At the moment we check if an analysis is done by checking if there exists a running container and if not this must mean that the analysis is done. This is error prune since this does not consider queuing of containers. For this to work, we always assume that the container is started immediately and not queued (by e.g. some sort of work balancer). Another approach is currently WORK IN PROGESS in `backend/analysis/tryM.py`. The approach here is to monitor the workspace and check if the needed files (ending with .order and .bdd) are present and the file size remains consistent over a certain time. This would make queuing of containers easier.
-
-Here you can find a sequcene diagramm with roughly shows how the Analysis Process works:
-```mermaid
-sequenceDiagram
-    participant Backend
-    participant Database
-    participant Docker_Manager
-    Backend->>Database: File uploaded
-    Backend->>Database: Create DockerProcess
-    Docker_Manager->>Database: ?
-    Database->>Docker_Manager: New file
-    Docker_Manager-->>ProcessMonitor:start
-    ProcessMonitor-->>Database: DockerProcess is working
-    loop Monitoring
-        ProcessMonitor->>ProcessMonitor: Analysis done?
-    end 
-    Note right of ProcessMonitor: Each second check <br/>running containers
-    ProcessMonitor->>Docker_Manager: Analyzed
-    ProcessMonitor->>Database: Create new Analysis 
-```
-Unfortunatly mermaid is not supported for GitHub Wiki, so you need to copy to code from above and enter it [here](https://mermaid-js.github.io/mermaid-live-editor/) to observe the diagram.
 
 # Transpiler
 To translate a feature model in `XML` format (you can find example feature models in `backend/transpiler/xmlExamples`) to `JSON` you can use `backend/transpiler/xml_parser.py`. If you want to translate to [ant G6](https://g6.antv.vision/en) format (which is used for feature model visulaization) you can use `backend/transpiler/g6_transpiler.py`. 
