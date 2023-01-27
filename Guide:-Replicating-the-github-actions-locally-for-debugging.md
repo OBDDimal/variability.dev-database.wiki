@@ -23,6 +23,7 @@ Execute these lines one by one.
 apt update && apt upgrade
 apt install sudo
 sudo apt-get update
+sudo apt install python3.9
 sudo apt install python3-pip
 ```
 
@@ -33,7 +34,7 @@ Execute these lines one by one.
 ```
 cp 'ddueruem-web/backend/ddueruemweb/.env.testing' 'ddueruem-web/backend/ddueruemweb/.env'
 cd ddueruem-web/backend
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 ```
 
 ### Running Django migrations
