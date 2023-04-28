@@ -56,7 +56,43 @@ The data privacy is purely written and contained in the frontend inside the `DSG
 - ~~`jest-sonar-reporter`: used for generation of the coverage report (which is used by sonarqube)~~
 
 # Tests
-TBD
+## Unit and Component Tests
+Unit And component tests are currently not implemented. We are waiting for the Vue3 upgrade of this project. After that it will be possible to use [Vitest](https://vitest.dev/) for this purpose.
+
+## E2E Tests
+We use [Cypress](https://docs.cypress.io/) for end-to-end testing.
+
+### Preparing the system for cypress
+Cypress will be executed on a local running system, this means you will have to do some preparations before starting cypress:
+1. Start the backend server (have a look at the backend chapter for setting this up), it's easiest to simply use my [PyCharm](https://www.jetbrains.com/pycharm/) settings.
+![image](https://user-images.githubusercontent.com/38129103/235135583-716136fc-d4a2-45fa-95a4-4fa924858c90.png)
+2. Start the frontend via our npm command `serve` defined in the `package.json`. [VSCode](https://code.visualstudio.com/) is able to list all commands nicely, and start them via click:
+![image](https://user-images.githubusercontent.com/38129103/235136486-313ebd92-e2a2-48d0-b75b-d5a5ee20353e.png)
+
+### Starting cypress
+1. Make sure the server is running on localhost:8000 and the client is running on localhost:8080.
+2. Start cypress via our `cypress:open` npm command.
+3. Cypress might say something like "no local cypress installation detected. Installing..." and exit. Simply execute the command again after that.
+4. In the Cypress interface select E2E test and then Chrome (I only tested with Chrome, might also work on other browsers).
+5. A new Chrome window should open, where you can select different test files to run. You can run each file manually by entering them in the Chrome window. If you want to run "all tests" you will need to create a "all test file" for that ([example](https://stackoverflow.com/a/72498151/12263454)) and update it whenever you add new test files.
+
+### Cypress related issues and practices
+
+#### Database garbage
+Some of our cypress tests have the following flow:
+1. Create element in database (via python script)
+2. Let Cypress do something in the GUI
+3. Delete element in the database (via python script)
+
+Whenever a cypress test like this fails it could lead to a "garbage object" in the database, because step 3 will not be executed. In the long term it might be wise to switch to an exclusive test database that can be often cleared without remorse ([see also](https://learn.cypress.io/advanced-cypress-concepts/database-initialization-and-seeding)).
+
+#### Don't run cypress in the production system
+At some point in the future one or more instances of ddueruem-web will be available for public users. Never run the cypress test on such instances, because of two issues:
+1. The "garbage object" problem described above
+2. Some cypress tests will create temporary things like tags, or families in the live database. Should a user ever have the same tag or family that cypress uses it can lead to problems.
+
+#### Cypress tests sometimes throwing server errors
+Sometimes, especially if you just started cypress it will throw errors the first time you run some tests. Those errors usually contain the text `failed because the command exited with a non-zero code.`. Simpy re-run the tests by pressing `R` and it should work. Rarely you need to do this re-run two times.
 
 # ESLint
 TBD
