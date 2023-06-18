@@ -1,5 +1,5 @@
 ### Contribute
-* [Setup and Deployment](Deploy)
+* [Setup and Deployment](Contribute:-Deploy)
 * [Branch Policy](Contribute%3A-Branch-Policy)
 
 ### Documentation
