@@ -1,4 +1,4 @@
 ### Contribute
-* Requirements and development setup
+* [Deploy](Setup and Deployment)
 * [Branch Policy](Contribute%3A-Branch-Policy)
 
