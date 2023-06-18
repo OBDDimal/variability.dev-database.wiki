@@ -1,5 +1,5 @@
 For now, there are 4 types of branches:
-* [`main`](https://github.com/): the current stable version
+* [`main`](https://github.com/OBDDimal/variability.dev/): the current stable version
 * [`dev`](https://github.com/OBDDimal/variability.dev/tree/dev): the current development version
 * `milestone-*`: Development branch for new developments
 * `issue-*`: Branches for implementing enhancement features / fixing bugs
