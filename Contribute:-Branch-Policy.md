@@ -1,7 +1,7 @@
 For now, there are 4 types of branches:
 * [`main`](https://github.com/OBDDimal/variability.dev/): the current stable version
 * [`dev`](https://github.com/OBDDimal/variability.dev/tree/dev): the current development version
-* `milestone-*`: Development branch for new developments
+* `ms-*`: Development branch for new developments
 * `issue-*`: Branches for implementing enhancement features / fixing bugs
 
 
@@ -9,4 +9,4 @@ For now, there are 4 types of branches:
 
 * On issue completion: Merge into respective milestone branch
 * On milestone completion: Merge into `dev`
-* On release: Merge into `main`
+* On release: Merge `dev` into `main`, tag version, create release
