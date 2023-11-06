@@ -32,11 +32,13 @@ In order to provide a recognition value to the user, all pages use a similar and
 - **Feature Model**: Page for viewing a feature model. Frontend Route: `/feature-model/:id`
 - **Collaboration**: Page for collaboration mode. Frontend Route: `/collaboration/:collaborationKey`
 
-
 #### user management
 - **Login**: Login form. Frontend Route: `/login`
 - **Profile**: User profile page. Frontend Route: `/profile`
 - **DSGVO**: Page with General Data Protection Regulation information. Frontend Route: `/dsgvo`
+
+For corresponding backend functionality, please refer to Backend Endpoints.
+
 
 # DSGVO
 The data privacy is purely written and contained in the frontend inside the `DSGVO.vue`.
