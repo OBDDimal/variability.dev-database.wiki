@@ -22,6 +22,37 @@ Some variables e.g. for database connection are loaded from a `.env` file. You c
 ### Django-Rest framework
 For providing API endpotins we use [Django REST framework](https://www.django-rest-framework.org/) and therefore we need `serizalizers.py` (see details [here](https://www.django-rest-framework.org/api-guide/serializers/)). We use django built in views only for the *admin panel*. For every other app, we use [viewsets](https://www.django-rest-framework.org/api-guide/viewsets/).
 
+### Backend Endpoints
+
+#### Authentication
+
+- `/auth/login`: POST request for login.
+- `/auth/register`: POST request for registration.
+- `/auth/register/confirm/:token`: Confirmation of registration.
+- `/auth/refresh`: Refreshing authentication token.
+
+#### File Operations
+
+- `/files`: File upload endpoint (POST request).
+- `/files/uploaded/confirmed`: Confirmed uploaded files (retrieve, list).
+- `/files/uploaded/private`: Private uploaded files (retrieve, list).
+- `/files/uploaded/unconfirmed`: Unconfirmed files (retrieve, list).
+- `/files/uploaded/unconfirmed/confirm/:token`: Confirmation of an unconfirmed file.
+- `/files/uploaded/unconfirmed/delete/:token`: Delete an unconfirmed file.
+- `/bulk-upload/`: Bulk upload API (Also used for Single Upload).
+- `/zip-upload/`: ZIP upload API.
+- `/private-upload/`: Private file upload API.
+
+#### Other Entities
+
+- `/tags`: Uploaded Tags.
+- `/licenses`: Uploaded Licenses.
+- `/families`: Uploaded Families.
+- `/analyses`: Analyses endpoint.
+- `/analysisresults`: Analysis results endpoint.
+- `/api-auth/`: Authentication and authorization views for Django REST Framework.
+- `/user-info/`: User information API.
+
 ## Admin Panel
 We chose to have one `admin.py` file which controls all apps of the `core` component. Note that creating a new `File` in the admin panel **does not trigger** the transpiler to create a transpiled_file! This is only triggerd when uploading the file via the API. 
 
