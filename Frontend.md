@@ -23,27 +23,20 @@ The general structure of the frontend is shown below. We use an authentication-b
 In order to provide a recognition value to the user, all pages use a similar and minimal layout. When switching pages, only the relevant sections of the page reloads (dynamical routing). Every notification/message we want the user to see - like a "Upload successfully" or Error-messages - is pushed as a snackbar on the top right of the display throughout all (sub-)pages.
 
 ## Routes
-#### content
-- `/` The Home Component, contains some text and a list of all public files. The content of this page is still subject to change.
+### Frontend Routes:
+- **Home**: Landing page of the application. Frontend Route: `/`
+- **Models**: Overview page for models. Frontend Route: `/models`
+- **Histories**: Overview page for histories. Frontend Route: `/histories`
+- **File Detail**: Page displaying details of a specific file. Frontend Route: `/files/:id/:slug`
+- **History Detail**: Page displaying details of a specific history. Frontend Route: `/histories/:id/:slug`
+- **Feature Model**: Page for viewing a feature model. Frontend Route: `/feature-model/:id`
+- **Collaboration**: Page for collaboration mode. Frontend Route: `/collaboration/:collaborationKey`
 
-- `/files` An overview of all visible files.
-  - ~~`/files/create` The file upload form.~~
-  - ~~`/files/uploaded/unconfirmed/confirm/:confirmationCode` The link in the file upload confirmation mail wich completes this file upload.~~
-  - ~~`/files/uploaded/unconfirmed/:id` The deletion page for this file.~~
-  - ~~`/files/:id` Shows the file with this id.~~
-  - ~~`/files/edit/:id` Shows the edit page for this file.~~
-  - TBD for new frontend
-
-- `/tags` The overview page of the tags including a dialog for creating a new tag.
-
-- `/families` The overview page of the families including a dialog for creating a new family.
 
 #### user management
-- `/login` A login form.
-- `/register` A form to register. Will send an email after registering.
-  - `register/:confirmationCode` The link in the register email which completes registration.
-- `/profile` The users profile page.
-- `/dsgvo` Shows the Datenschutzgrundverordung.
+- **Login**: Login form. Frontend Route: `/login`
+- **Profile**: User profile page. Frontend Route: `/profile`
+- **DSGVO**: Page with General Data Protection Regulation information. Frontend Route: `/dsgvo`
 
 # DSGVO
 The data privacy is purely written and contained in the frontend inside the `DSGVO.vue`.
