@@ -44,6 +44,20 @@ In order to provide a recognition value to the user, all pages use a similar and
 
 For corresponding backend functionality, please refer to Backend Endpoints.
 
+### FileUpload in Frontend Explanation
+
+In our frontend, we offer four different options for uploading files:
+
+1. **Single Upload**: Allows users to upload a single file at a time.
+2. **Bulk Upload**: Enables users to upload multiple files simultaneously.
+3. **Zip Upload**: Provides the option to upload files in a compressed ZIP format.
+4. **Private Upload**: Allows users to upload files stored in the localStorage. These files are not visible to other users.
+
+All uploaded files are currently licensed under the standard CC BY-SA 4.0 DEED license. Users have the option to upload files without providing additional information such as Families, Tags, or Description. Additionally, files can be uploaded as a Zip archive for convenience.
+
+For Development:
+To display a public file in the FeatureModel table, it needs to be confirmed. During development, confirmation can be done through the admin page of the backend. Select the corresponding file, and check the box for 'Confirmed'. In the operational phase, confirmation could be handled via an email link.
+
 
 # DSGVO
 The data privacy is purely written and contained in the frontend inside the `DSGVO.vue`.
