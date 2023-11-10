@@ -44,7 +44,7 @@ In order to provide a recognition value to the user, all pages use a similar and
 
 For corresponding backend functionality, please refer to Backend Endpoints.
 
-### FileUpload in Frontend Explanation
+## FileUpload in Frontend Explanation
 
 In our frontend, we offer four different options for uploading files:
 
