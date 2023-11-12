@@ -37,6 +37,18 @@ python manage.py runjobs minutely
 ```
 as a cron job.
 
+#### Load Demo Data
+
+Switch to the demo-files-branch to use demo data:
+```
+git checkout demo-files-branch
+```
+Then load the demo data from the demo_data.json file:
+
+```
+python manage.py loaddata demo_data.json
+```
+
 #### Start the backend
 ```
 python manage.py runserver
